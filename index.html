@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全佑生物科技有限公司 | 昕泰生技製藥代理商</title>
+    <meta name="description" content="全佑生物科技有限公司，昕泰生技製藥專業代理，提供GMP高濃縮膠囊、錠劑及中醫診所通路服務。">
+    <style>
+        /* --- 全域設定 --- */
+        :root {
+            --primary-color: #8B0000; /* 名片上的暗紅色系 */
+            --secondary-color: #333333; /* 深灰文字 */
+            --bg-color: #f9f9f9;
+            --white: #ffffff;
+            --card-bg: #fdfdfd;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "微軟正黑體", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            background-color: var(--bg-color);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex; /* 讓文字垂直置中 */
+            align-items: center;
+        }
+        
+        /* 模擬名片上的Logo圖示 */
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-family: serif;
+        }
+
+        .nav-menu a {
+            margin-left: 20px;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover { color: var(--primary-color); }
+
+        /* --- Hero --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1585435557343-3b092031a831?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.6); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; }
+        .btn { padding: 10px 30px; background-color: var(--primary-color); color: white; border-radius: 5px; transition: 0.3s; }
+        .btn:hover { background-color: #a00000; }
+
+        /* --- 區塊設定 --- */
+        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2rem; color: var(--primary-color); margin-bottom: 10px; }
+        
+        /* --- 產品區塊 --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-card h4 { color: var(--primary-color); margin-bottom: 10px; }
+
+        /* --- 聯絡資訊 (名片風格) --- */
+        .business-card-container {
+            background-color: var(--white);
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            border-bottom: 5px solid var(--primary-color); /* 呼應名片底部紅線 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模擬名片頂部的廠商資訊 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .card-logo {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-weight: bold;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        .card-company-main {
+            flex-grow: 1;
+        }
+
+        .card-company-main h3 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .card-company-main p {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* 聯絡人區域 */
+        .card-person {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .card-person .name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-right: 15px;
+            letter-spacing: 3px;
+        }
+        .card-person .mobile {
+            font-size: 1.4rem;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 代理商與詳細資訊區塊 */
+        .card-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .card-info-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .card-agent-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .card-details {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #444;
+            font-family: "Arial", "微軟正黑體", sans-serif;
+        }
+
+        .card-details .row {
+            margin-bottom: 2px;
+        }
+        
+        .card-details .label {
+            display: inline-block;
+            width: 45px; /* 對齊用 */
+            color: #666;
+        }
+
+        /* QR Code 區塊 */
+        .card-qr-right {
+            margin-left: 20px;
+            text-align: center;
+        }
+
+        .qr-box {
+            width: 120px;
+            height: 120px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+        }
+        
+        .qr-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-text {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: #999;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- RWD --- */
+        @media (max-width: 768px) {
+            .card-body { flex-direction: column-reverse; align-items: center; }
+            .card-info-left { width: 100%; margin-top: 20px; text-align: center; }
+            .card-qr-right { margin-left: 0; margin-bottom: 10px; }
+            .card-person { text-align: center; margin-top: 20px; }
+            .card-header { flex-direction: column; text-align: center; }
+            .card-logo { margin-right: 0; margin-bottom: 10px; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">S</span> 全佑生物科技
+            </div>
+            <nav class="nav-menu">
+                <a href="#about">關於我們</a>
+                <a href="#products">產品介紹</a>
+                <a href="#contact">聯絡我們</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div>
+            <h1>專業代理．品質保證</h1>
+            <p>全佑生物科技有限公司 — 您的中醫診所通路最佳合作夥伴<br>昕泰生技製藥 GMP 高濃縮膠囊‧錠劑代理</p>
+            <a href="#contact" class="btn">立即聯繫</a>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>關於全佑</h2>
+            <p style="color:#666;">About Us</p>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+            全佑生物科技有限公司致力於中醫藥品通路的開發與服務。作為<b>昕泰生技製藥股份有限公司</b>的專業代理商，我們提供高品質的 GMP 認證中藥產品、高濃縮膠囊及錠劑，滿足中醫診所的臨床需求，共同守護民眾健康。
+        </p>
+    </section>
+
+    <section id="products">
+        <div class="section-title">
+            <h2>代理產品系列</h2>
+            <p style="color:#666;">Our Products</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <h4>西瓜霜系列</h4>
+                <p>純漢方製劑，居家必備口腔護理良品。</p>
+            </div>
+            <div class="product-card">
+                <h4>鐵笛喉糖/潤喉珠</h4>
+                <p>生津止渴、潤喉爽聲，草本萃取精華。</p>
+            </div>
+            <div class="product-card">
+                <h4>痠痛外用液/噴劑</h4>
+                <p>正傷科外用配方，舒緩筋骨不適。</p>
+            </div>
+            <div class="product-card">
+                <h4>科學中藥丸劑</h4>
+                <p>六味地黃丸、清肺止咳丸等 GMP 認證藥品。</p>
+            </div>
+            <div class="product-card">
+                <h4>丹蔘納豆每日清</h4>
+                <p>調節生理機能，促進新陳代謝的保健首選。</p>
+            </div>
+            <div class="product-card">
+                <h4>活妍美寶月順飲</h4>
+                <p>專為女性調理設計，順心順氣。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>聯絡資訊</h2>
+            <p style="color:#666;">Contact Information</p>
+        </div>
+        
+        <div class="business-card-container">
+            <div class="card-header">
+                <div class="card-logo">S</div>
+                <div class="card-company-main">
+                    <h3>昕泰生技製藥股份有限公司</h3>
+                    <p>GMP・高濃縮膠囊・錠劑</p>
+                </div>
+            </div>
+
+            <div class="card-person">
+                <span class="name">賴 傳 銘</span>
+                <span class="mobile">0933-265738</span>
+            </div>
+
+            <div class="card-body">
+                <div class="card-info-left">
+                    <div class="card-agent-title">代理商 / 全佑生物科技有限公司</div>
+                    <div class="card-details">
+                        <div class="row"><span class="label">統編 :</span> 55961451</div>
+                        <div class="row"><span class="label">TEL :</span> <a href="tel:035505137">03-550-5137</a> / <span class="label">傳真 :</span> 03-550-5217</div>
+                        <div class="row"><span class="label">Email :</span> <a href="mailto:cyuanyou@cy-bio.com.tw">cyuanyou@cy-bio.com.tw</a></div>
+                        <div class="row">30264 新竹縣竹北市文義街3號4樓</div>
+                    </div>
+                </div>
+
+                <div class="card-qr-right">
+                    <div class="qr-box">
+                        <img src="qrcode.jpg" alt="掃描加LINE" title="請掃描QR Code">
+                    </div>
+                    <div class="qr-text">掃描加 LINE 好友</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 全佑生物科技有限公司 All Rights Reserved.<br>
+        <span style="font-size: 0.8em; color: #666;">Designed based on Shin-Tai Agent Card</span>
+    </footer>
+
+</body>
+</html>
